@@ -8,7 +8,9 @@
 pip install -r requirements.txt
 ```
 
-### 2. Train the Model (if not already done)
+### 2. Get the Model
+
+Download [recovery_model_v4.pkl](https://github.com/InrVishal/revora/releases/download/model-v4/recovery_model_v4.pkl) into this folder, or train it yourself:
 
 ```bash
 python run.py

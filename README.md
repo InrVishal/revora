@@ -5,7 +5,7 @@
 recovery-companion/
 ├── recovery_companion_v4.py          ← ML training pipeline (20 diseases)
 ├── recovery_companion_multimodal.html ← Text + Audio UI
-├── recovery_model_v4.pkl             ← Trained model (71 MB)
+├── recovery_model_v4.pkl             ← Trained model (71 MB, download separately)
 ├── run.py                            ← Quick launcher
 ├── requirements.txt                  ← Dependencies
 └── README.md                         ← This file
@@ -17,15 +17,22 @@ recovery-companion/
 # Step 1: Install dependencies
 pip install -r requirements.txt
 
-# Step 2: Train the model + open UI
-python run.py
+# Step 2: Download the trained model into this folder (71 MB)
+curl -L -o recovery_model_v4.pkl https://github.com/InrVishal/revora/releases/download/model-v4/recovery_model_v4.pkl
 
-# OR: Load existing model (skip training)
+# Step 3: Run sample predictions with the downloaded model
 python run.py --load
+
+# OR: Train the model yourself instead of downloading it
+python run.py
 
 # OR: Just open the HTML UI
 python run.py --ui
 ```
+
+## 📦 Trained model
+
+The trained model is too large to keep in the repo. Download [recovery_model_v4.pkl](https://github.com/InrVishal/revora/releases/download/model-v4/recovery_model_v4.pkl) from the [model-v4 release](https://github.com/InrVishal/revora/releases/tag/model-v4) and put it next to `app.py`.
 
 ## 🧠 Model Details
 - **Dataset**: 55,800 synthetic patients across 20 disease categories

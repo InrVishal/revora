@@ -8,3 +8,6 @@ venv/
 .env
 .env.*
 !.env.example
+
+# Trained model: download from the GitHub release
+recovery_model_v4.pkl
