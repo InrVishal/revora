@@ -4,7 +4,7 @@
 ```
 recovery-companion/
 ├── recovery_companion_v4.py          ← ML training pipeline (20 diseases)
-├── recovery_companion_multimodal.html ← Text + Audio UI
+├── index.html                        ← Web UI
 ├── recovery_model_v4.pkl             ← Trained model (71 MB, download separately)
 ├── run.py                            ← Quick launcher
 ├── requirements.txt                  ← Dependencies
@@ -57,7 +57,7 @@ The trained model is too large to keep in the repo. Download [recovery_model_v4.
 | Trauma | Traumatic Injury |
 
 ## 🎙 Using the Multimodal UI
-1. Open `recovery_companion_multimodal.html` in **Chrome or Edge**
+1. Open `index.html` in **Chrome or Edge**
 2. Choose **Text** or **Audio** input mode
 3. Type or speak a patient description in plain English
 4. Click **Analyze** — Claude NLP extracts vitals, model predicts risk

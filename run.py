@@ -5,7 +5,7 @@
 Run this file to:
   1. Check your environment
   2. Train the model (or load existing)
-  3. Launch the multimodal HTML UI in browser
+  3. Launch the web UI (index.html) in browser
   4. Run a sample prediction
 
 Usage:
@@ -50,12 +50,12 @@ def main():
 
     # Open HTML UI
     if args.ui:
-        ui_path = os.path.abspath("recovery_companion_multimodal.html")
+        ui_path = os.path.abspath("index.html")
         if os.path.exists(ui_path):
             print(f"[WEB] Opening UI: {ui_path}")
             webbrowser.open(f"file://{ui_path}")
         else:
-            print("[ERROR] HTML file not found. Make sure recovery_companion_multimodal.html is in this folder.")
+            print("[ERROR] HTML file not found. Make sure index.html is in this folder.")
         return
 
     # Import the main module
@@ -103,12 +103,12 @@ def main():
         print(f"  Flags:   {', '.join(result['risk_flags'])}")
 
     # Open UI
-    ui_path = os.path.abspath("recovery_companion_multimodal.html")
+    ui_path = os.path.abspath("index.html")
     if os.path.exists(ui_path):
-        print(f"\n[WEB] Opening multimodal UI in browser...")
+        print(f"\n[WEB] Opening web UI in browser...")
         webbrowser.open(f"file://{ui_path}")
 
-    print("\n[OK] Done. Open recovery_companion_multimodal.html for the full Text + Audio UI.")
+    print("\n[OK] Done. Open index.html for the web UI.")
     print("NOTE: NOT for clinical use.\n")
 
 if __name__ == "__main__":
