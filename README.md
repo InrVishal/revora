@@ -37,7 +37,7 @@ The trained model is too large to keep in the repo. Download [recovery_model_v4.
 ## 🧠 Model Details
 - **Dataset**: 55,800 synthetic patients across 20 disease categories
 - **Algorithm**: Calibrated GBM + Extra Trees + Logistic Regression (Soft Vote)
-- **Accuracy**: 93.27% | **ROC-AUC**: 0.9525
+- **Accuracy**: 93.28% | **ROC-AUC**: 0.9526 (on 11,160 held-out synthetic patients)
 - **Input modes**: Tabular, Text (NLP), Audio (Web Speech API)
 
 ## 🏥 Disease Categories (20 total)

@@ -38,7 +38,7 @@ Open `index.html` in your web browser (Chrome or Edge recommended for audio feat
 ### ✅ ML Model Integration
 - Uses the actual trained GBM ensemble model from `recovery_companion_v4.py`
 - Backend API serves predictions via REST endpoint
-- 93.27% accuracy, ROC-AUC 0.9525
+- 93.28% accuracy, ROC-AUC 0.9526 on held-out synthetic patients
 
 ### ✅ Multilingual Audio Support
 - Supports 14+ languages:
