@@ -34,10 +34,10 @@ def interpret_risk(prob):
     # Interpret risk score similar to what's mapped but directly reading v4 probabilities
     percentage = int(prob * 100)
     
-    if percentage >= 70:
+    if percentage >= 50:  # same cut-off as the model's own high-risk label
         zone = "High"
         message = "Elevated symptoms detected compared to baseline. Please monitor closely."
-    elif percentage >= 40:
+    elif percentage >= 30:
         zone = "Medium"
         message = "Slight deterioration from earlier readings. Stay hydrated and rest."
     else:

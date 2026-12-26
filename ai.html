@@ -3874,6 +3874,10 @@
           body: JSON.stringify(data)
         });
 
+        if (res.status === 503) {
+          alert("Could not score this check-in: the risk model isn't loaded on the server. Put recovery_model_v4.pkl next to the server script and restart it.");
+          return;
+        }
         if (!res.ok) {
           throw new Error("Failed to contact predict service");
         }

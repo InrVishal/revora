@@ -205,9 +205,9 @@ def predict_risk():
         prob = result["risk_probability"]
         percentage = int(prob * 100)
 
-        if percentage >= 70:
+        if percentage >= 50:  # same cut-off as the model's own high-risk label
             zone, msg = 'High', 'Elevated symptoms detected compared to baseline. Please monitor closely.'
-        elif percentage >= 40:
+        elif percentage >= 30:
             zone, msg = 'Medium', 'Slight deterioration from earlier readings. Stay hydrated and rest.'
         else:
             zone, msg = 'Low', 'Symptoms appear stable. You are on track!'

@@ -54,6 +54,4 @@ Open `index.html` in your web browser.
 
 ## Notes
 
-- The frontend uses a simple extraction fallback if Claude API is not configured
-- For production, configure Claude API key for better NLP extraction
 - Model must be trained before starting the API server
