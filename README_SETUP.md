@@ -17,21 +17,21 @@ python run.py
 ```
 
 This will:
-- Generate a dataset of 60,000 patients
+- Generate a dataset of 55,800 patients
 - Train the ML model ensemble
 - Save the model to `recovery_model_v4.pkl`
 
 ### 3. Start the Backend API Server
 
 ```bash
-python app.py
+python predict_app.py
 ```
 
 The server will start on `http://localhost:5000`
 
 ### 4. Open the Frontend
 
-Open `index.html` in your web browser (Chrome or Edge recommended for audio features).
+Open `index.html` in your web browser.
 
 ## Features
 
@@ -40,31 +40,20 @@ Open `index.html` in your web browser (Chrome or Edge recommended for audio feat
 - Backend API serves predictions via REST endpoint
 - 93.28% accuracy, ROC-AUC 0.9526 on held-out synthetic patients
 
-### ✅ Multilingual Audio Support
-- Supports 14+ languages:
-  - English (US/UK)
-  - Spanish (Spain/Mexico)
-  - French, German, Italian
-  - Portuguese (Brazil)
-  - Chinese, Japanese, Korean
-  - Arabic, Hindi, Russian
-- Language selector in audio mode
-- Real-time speech-to-text transcription
-
-### ✅ Audio Features
-- Web Speech API integration
-- Real-time waveform visualization
-- Continuous recording support
-- Language-specific recognition
-
 ## API Endpoints
 
+`predict_app.py`:
+
+- `POST /predict-risk` - Score a daily check-in with the trained model (503 if the model is not loaded)
+- `POST /api/chat/diet` and `POST /api/chat/therapy` - Chatbot replies
+
+`app.py` has the same three, plus:
+
 - `GET /health` - Health check
-- `POST /api/predict` - Predict patient risk (requires patient data JSON)
+- `POST /api/predict` - Predict patient risk from a full patient record
 
 ## Notes
 
 - The frontend uses a simple extraction fallback if Claude API is not configured
 - For production, configure Claude API key for better NLP extraction
-- Audio features require Chrome or Edge browser
 - Model must be trained before starting the API server
