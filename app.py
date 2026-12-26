@@ -163,50 +163,62 @@ def chat_therapy():
         traceback.print_exc()
         return jsonify({'reply': f'Error: {e}'}), 500
 
+# Values the check-in form does not collect. Keep in sync with predict_app.py.
+CHECKIN_DEFAULTS = {
+    "disease": "hip_knee_replacement",
+    "prognosis_class": "recoverable",
+    "prognosis_enc": 0,
+    "days_since_discharge": 12,
+    "pain_level": 4,
+    "temperature": 98.6,
+    "heart_rate": 75,
+    "sbp": 120,
+    "spo2": 98,
+    "sleep_hours": 7.0,
+    "fatigue": 3,
+    "appetite": 5,
+    "mobility_score": 6,
+    "swelling": 0,
+    "medication_adherence": 1,
+    "age": 65,
+    "bmi": 28,
+    "comorbidity_count": 2,
+    "prev_pain_level": 5,
+    "prev_mobility_score": 5,
+}
+
 @app.route('/predict-risk', methods=['POST'])
 def predict_risk():
-    """Simplified predict-risk endpoint for the daily check-in form."""
+    """Score the daily check-in form with the trained model."""
+    if bundle is None:
+        # Never return a score that did not come from the model.
+        return jsonify({"error": "model not loaded"}), 503
     try:
         data = request.get_json(force=True)
-        pain = data.get('pain_level', 5)
-        temp = data.get('temperature', 98.6)
-        swelling = data.get('swelling', 0)
-        fatigue = data.get('fatigue', 5)
-        sleep_h = data.get('sleep_hours', 7)
-        sbp = data.get('sbp', 120)
-        appetite = data.get('appetite', 5)
+        if not data:
+            return jsonify({"error": "No JSON payload provided"}), 400
 
-        # Simple risk score formula (0-1 range)
-        raw = (
-            (pain / 10) * 0.30 +
-            (max(0, temp - 98.6) / 4) * 0.20 +
-            swelling * 0.15 +
-            (fatigue / 10) * 0.15 +
-            (max(0, 8 - sleep_h) / 8) * 0.10 +
-            (max(0, sbp - 130) / 60) * 0.05 +
-            (max(0, 5 - appetite) / 5) * 0.05
-        )
-        raw = min(max(raw, 0.0), 1.0)
+        patient = {key: data.get(key, default) for key, default in CHECKIN_DEFAULTS.items()}
+        patient["_sick_base"] = 0
 
-        if raw >= 0.60:
-            zone, label, msg = 'High', 'HIGH RISK', 'Please consult your doctor soon.'
-        elif raw >= 0.30:
-            zone, label, msg = 'Medium', 'MEDIUM RISK', 'Monitor your symptoms closely.'
+        result = rc.predict_risk(bundle, patient)
+        prob = result["risk_probability"]
+        percentage = int(prob * 100)
+
+        if percentage >= 70:
+            zone, msg = 'High', 'Elevated symptoms detected compared to baseline. Please monitor closely.'
+        elif percentage >= 40:
+            zone, msg = 'Medium', 'Slight deterioration from earlier readings. Stay hydrated and rest.'
         else:
-            zone, label, msg = 'Low', 'LOW RISK', 'Stable. You are on track!'
-
-        risk_flags = []
-        if swelling: risk_flags.append('Swelling present')
-        if temp > 100.4: risk_flags.append('Fever')
-        if pain >= 7: risk_flags.append('High pain')
+            zone, msg = 'Low', 'Symptoms appear stable. You are on track!'
 
         return jsonify({
             'zone': zone,
-            'risk_label': label,
-            'risk_percentage': int(raw * 100),
-            'raw_probability': round(raw, 4),
+            'risk_label': f'{zone.upper()} RISK',
+            'risk_percentage': percentage,
+            'raw_probability': prob,
             'message': msg,
-            'risk_flags': risk_flags
+            'risk_flags': result["risk_flags"]
         })
     except Exception as e:
         traceback.print_exc()

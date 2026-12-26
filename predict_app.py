@@ -52,6 +52,9 @@ def interpret_risk(prob):
 
 @app.route("/predict-risk", methods=["POST"])
 def predict_risk():
+    if bundle is None:
+        # Never return a score that did not come from the model.
+        return jsonify({"error": "model not loaded"}), 503
     try:
         data = request.get_json(force=True)
         if not data:
@@ -88,14 +91,9 @@ def predict_risk():
            "_sick_base": 0
         }
 
-        if bundle is not None:
-             # Run patient dictionary through v4's prediction function
-             r = rc.predict_risk(bundle, patient_data)
-             prob = r.get("risk_probability", 0.0)
-        else:
-             # Fallback for missing package
-             print("[WARNING] Model not loaded, returning mocked response for 0.72")
-             prob = 0.72
+        # Run patient dictionary through v4's prediction function
+        r = rc.predict_risk(bundle, patient_data)
+        prob = r["risk_probability"]
 
         response = interpret_risk(prob)
         return jsonify(response), 200
