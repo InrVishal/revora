@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+
+# Secrets: never commit real keys
+.env
+.env.*
+!.env.example
