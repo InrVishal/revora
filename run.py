@@ -71,7 +71,7 @@ def main():
     if args.load and os.path.exists(MODEL_PATH):
         # Load existing model
         print("[LOAD] Loading saved model...")
-        bundle = rc.load_model(MODEL_PATH)
+        bundle = rc.load_model()
         print(f"[OK] Model loaded from {MODEL_PATH}\n")
     else:
         # Train model
@@ -84,7 +84,7 @@ def main():
         print("  SAMPLE PREDICTION")
         print("="*50)
 
-        bundle = rc.load_model(MODEL_PATH)
+        bundle = rc.load_model()
 
         sample = {
             "disease": "pneumonia", "prognosis_class": "recoverable",
